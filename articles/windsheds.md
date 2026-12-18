@@ -353,6 +353,50 @@ walk (which requires a finite `half_life`), flux is the transport of the
 material that ends up at the site, showing the routes by which it
 arrives.
 
+## Normalizing windsheds
+
+Releasing material from every cell gives a wall-to-wall map of where the
+wind concentrates it. But this map also reflects the domain itself:
+values fall off toward the edges, where mass escapes, whatever the
+winds. Dividing by the same walk on a
+[`null_rose()`](https://matthewkling.github.io/windscape/reference/null_rose.md)
+(isotropic wind of the rose’s average strength) removes those effects
+and isolates the wind’s own contribution:
+
+``` r
+
+everywhere <- terra::init(rose[[1]], 1)
+real <- random_walk(rose, everywhere, mode = "stream", half_life = 24)
+null <- random_walk(null_rose(rose), everywhere, mode = "stream", half_life = 24)
+ratio <- real$residence / null$residence
+
+ggplot(as.data.frame(ratio, xy = TRUE), aes(x, y)) +
+      geom_raster(aes(fill = residence)) +
+      borders +
+      scale_fill_distiller(name = "residence\nvs. null", palette = "RdBu", trans = "log2",
+                           limits = c(1/4, 4), oob = scales::squish) +
+      us + theme_void()
+```
+
+![](windsheds_files/figure-html/normalize-1.png)
+
+Red areas hold airborne material longer than featureless wind would,
+because winds there slow down or converge, as on the plains east of the
+Rockies. Blue areas clear material faster, as on windy ridges. To
+separate the effects of slowing and converging winds, compare walks on
+`null_rose(rose, magnitude = "observed")` (wind strength only) and
+`null_rose(rose, direction = "observed")` (wind direction only) with the
+full null. See
+[`?null_rose`](https://matthewkling.github.io/windscape/reference/null_rose.md)
+for details.
+
+Normalize residence or deposition, not flux: under the null, flows in
+opposite directions cancel, so null flux is near zero. Edge effects
+cancel only partly, because real winds carry material out of the domain
+downwind while the null spreads it out evenly in all directions, as in
+the southwest corner here. So use a buffer around the study area (see
+[`rw_exit_prob()`](https://matthewkling.github.io/windscape/reference/rw_exit_prob.md)).
+
 ## Comparing windsheds across sites
 
 To compare windsheds among many sites,

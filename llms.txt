@@ -324,6 +324,8 @@ each cell to its eight neighbors—the basis of both connectivity models.
   : Weight a wind rose's conductances
 - [`net_flow()`](https://matthewkling.github.io/windscape/reference/net_flow.md)
   : Net flow of a wind rose, as a wind field
+- [`null_rose()`](https://matthewkling.github.io/windscape/reference/null_rose.md)
+  : Null wind roses
 - [`aggregate(`*`<wind_rose>`*`)`](https://matthewkling.github.io/windscape/reference/wind_rose-grid.md)
   [`disagg(`*`<wind_rose>`*`)`](https://matthewkling.github.io/windscape/reference/wind_rose-grid.md)
   [`resample(`*`<wind_rose>`*`,`*`<ANY>`*`)`](https://matthewkling.github.io/windscape/reference/wind_rose-grid.md)

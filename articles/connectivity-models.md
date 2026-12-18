@@ -449,6 +449,28 @@ model of average connectivity under the wind regime, at a resolution
 that is part of the model, rather than as a simulation of individual
 dispersal events.
 
+Some dispersers spread in all directions on their own while the wind
+carries them, such as insects that fly actively in moving air. To model
+this, add a null rose with a set diffusivity (m^2/s) to the wind rose.
+The random walk on the sum combines wind drift with isotropic spread at
+that rate:
+
+``` r
+
+flier <- rose + null_rose(rose, diffusivity = 20000)
+w <- random_walk(flier, site, mode = "stream", half_life = 48)
+```
+
+A weighted sum, `rose * p + null_rose(rose, diffusivity = D) * (1 - p)`,
+approximates material that spends a fraction `p` of its time carried by
+wind and the rest moving on its own, if it switches between the two
+often. The same sum could add small-scale turbulence, but as noted
+above, at the resolution of most wind data the walk already spreads
+material about that much. Summed roses work only for random walks. In a
+least-cost model, a disperser that could switch freely would take the
+faster of the two on each edge, which is the larger conductance rather
+than the sum.
+
 Vertical turbulence isn’t represented either. Updrafts that lift
 particles high into the atmosphere drive much long-distance dispersal,
 and the chance of uplift depends on a particle’s settling velocity
