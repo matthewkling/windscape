@@ -72,6 +72,7 @@ Collate:
     'methods.R'
     'ncar.R'
     'net_flow.R'
+    'null_rose.R'
     'pairwise_matrices.R'
     'pairwise_random_walk.R'
     'particles.R'

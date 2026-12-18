@@ -38,6 +38,7 @@ reference:
   - combine_roses
   - weight_conductance
   - net_flow
+  - null_rose
   - "`wind_rose-grid`"
 
 - title: Least-cost model

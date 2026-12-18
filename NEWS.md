@@ -1,5 +1,13 @@
 # windscape (development version)
 
+## New features
+
+* `null_rose()` builds reference roses on a rose's grid, with isotropic direction, uniform wind
+  strength, or both, for normalizing connectivity maps (e.g. random-walk residence divided by
+  its value under the null) and separating the effects of wind direction and strength. A
+  `diffusivity` option gives an isotropic random walk with a set spread rate (m^2/s), which can
+  be added to a real rose to model isotropic movement alongside wind drift.
+
 # windscape 2.0.0
 
 This release reorganizes windscape around a simpler workflow: download wind data or a pre-built
