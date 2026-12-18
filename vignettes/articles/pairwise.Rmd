@@ -252,6 +252,55 @@ points matter for real analyses:
   `trans`. Choose these from the biology of the system where possible, and report how
   sensitive results are to them, rather than searching for the settings that fit best.
 
+### Direction null tests
+
+A Mantel test asks whether sites are linked to wind at all: its null hypothesis rearranges sites,
+breaking any connection between their positions and the wind. A stronger question is whether
+the real wind direction matters, or whether wind of the same strength blowing some other way
+would fit the data as well. A direction null test answers this by comparing the real wind with
+copies of it pointed in other directions. Sites, their spatial layout, wind strength, and the
+overall windscape all stay fixed; only direction changes.
+
+`rotate_rose()` turns the wind in every cell by a fixed angle, optionally mirroring it east-west
+first. Rotating by multiples of 45 degrees, with and without reflection, gives 16 versions of the
+windscape, one of them the real wind. We recompute connectivity under each and repeat the
+asymmetry test, keeping its correlation statistic (the `stat` that `mantel_test()` reports):
+
+```{r direction-null}
+transforms <- expand.grid(degrees = seq(0, 315, 45), reflect = c(FALSE, TRUE))
+transforms$stat <- sapply(seq_len(nrow(transforms)), function(i){
+      turned <- rotate_rose(rose, transforms$degrees[i], transforms$reflect[i])
+      dep <- pairwise_random_walk(turned, sites, half_life = 48)
+      cor(c(pairwise_ratios(dep)), c(pairwise_ratios(gene_flow)), use = "complete.obs")
+})
+transforms$real <- transforms$degrees == 0 & !transforms$reflect
+
+rank(-transforms$stat)[transforms$real] # rank of the real wind among the 16
+```
+
+```{r direction-null-plot, fig.height = 3}
+ggplot(transforms, aes(degrees, stat, color = reflect, shape = real)) +
+      geom_point(size = 3) +
+      scale_x_continuous(breaks = seq(0, 315, 45)) +
+      scale_shape_manual(values = c(1, 16)) +
+      labs(x = "rotation (degrees clockwise)", y = "asymmetry correlation") +
+      theme_minimal()
+```
+
+The real wind ranks first, as it should here, since the simulated gene flow was built from the
+real wind's deposition. Rotations near 0 degrees fit better than those near 180, which reverse
+the prevailing wind. With real data, a real wind that outranks most of its rotations and
+reflections is evidence that wind direction, not just wind strength or the arrangement of
+sites, shapes the ecological pattern. A few points:
+
+- **Resolution.** With 16 transforms, the best possible rank is 1 in 16, a coarse test.
+  Rotations by smaller steps, such as 36 rotations 10 degrees apart, refine it.
+- **Rotate the original.** Always rotate the real rose, not one that has already been rotated:
+  each rotation smooths the rose slightly, and the smoothing compounds.
+- **Approximation.** `rotate_rose()` approximates the rose that rotated winds would give. Exact
+  rotation means rotating the wind vectors of each time step before building the rose; see
+  `?rotate_rose`.
+
 
 ## Worked example: silver birch
 

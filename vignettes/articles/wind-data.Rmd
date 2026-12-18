@@ -378,7 +378,8 @@ near 0 where it blows in all directions, spreading material more evenly.
 
 ## Modifying wind roses
 
-Two functions modify a wind rose before modeling connectivity.
+Two functions modify a wind rose before modeling connectivity, and two more build reference roses
+for testing.
 
 `weight_conductance()` multiplies conductance by a raster of weights, reducing connectivity
 through some cells. For example, for terrestrial organisms that can't establish over water,
@@ -392,3 +393,11 @@ rose_land <- weight_conductance(rose, land)
 
 `downscale()` refines the grid of a wind rose by interpolation. This matters when sites are only
 a few grid cells apart; see the pairwise connectivity article.
+
+Reference roses show what a model does without some part of the wind's structure.
+`null_rose()` removes wind direction, wind strength, or both, giving a baseline for normalizing
+connectivity maps (see the [windsheds](windsheds.html#normalizing-windsheds) article).
+`rotate_rose()` keeps the wind's strength but turns or mirrors its direction, for testing
+whether the real wind direction explains ecological data better than wind blowing other ways
+(see [direction null tests](pairwise.html#direction-null-tests) in the pairwise connectivity
+article).

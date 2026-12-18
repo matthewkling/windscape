@@ -1,11 +1,3 @@
-vals_all <- function(x) terra::values(x)
-
-# Rose with wind of constant speed blowing evenly from many directions, in every cell.
-many_direction_rose <- function(speed = 5, n = 3600, ...){
-      th <- (seq_len(n) - 0.5) / n * 2 * pi
-      build_rose(..., uv_fun = function(x, y) list(u = speed * sin(th), v = speed * cos(th)))
-}
-
 test_that("isotropic construction matches wind_rose() for wind from every direction", {
       r <- many_direction_rose(nr = 6, nc = 4, ymin = 20, res = 5)
       expect_equal(vals_all(null_rose(r, magnitude = "observed")), vals_all(r), tolerance = 1e-5)

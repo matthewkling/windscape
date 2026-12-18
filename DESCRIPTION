@@ -79,6 +79,7 @@ Collate:
     'random_walk.R'
     'random_walk_paths.R'
     'rose.R'
+    'rotate_rose.R'
     'utils.R'
     'weight_conductance.R'
     'wind_graph.R'

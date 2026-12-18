@@ -54,7 +54,8 @@ replaced by spatially uniform or directionless versions. Running a model on a nu
 what the model does without the wind's structure: the effects of the domain's shape and
 edges, source locations, and grid geometry. Dividing a model's output by the same output
 under a null isolates the wind's contribution. Null roses can also be added to a real rose,
-to model isotropic movement alongside wind drift (see Details).
+to model isotropic movement alongside wind drift (see Details). To move the wind's
+directional structure rather than remove it, as in a direction null test, see \code{\link[=rotate_rose]{rotate_rose()}}.
 }
 \details{
 Direction and magnitude can each be kept or replaced, giving four roses: the full null
@@ -116,5 +117,5 @@ direction_only <- null_rose(rose, direction = "observed")
 combined <- rose + null_rose(rose, diffusivity = 1000)
 }
 \seealso{
-\code{\link[=random_walk]{random_walk()}}, \code{\link[=wind_rose]{wind_rose()}}
+\code{\link[=rotate_rose]{rotate_rose()}} for rotated or reflected roses; \code{\link[=random_walk]{random_walk()}}, \code{\link[=wind_rose]{wind_rose()}}
 }

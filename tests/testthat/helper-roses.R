@@ -65,6 +65,13 @@ centroid <- function(r){
 }
 
 vals <- function(x) terra::values(x)[, 1]
+vals_all <- function(x) terra::values(x)
+
+# Rose with wind of constant speed blowing evenly from many directions, in every cell.
+many_direction_rose <- function(speed = 5, n = 3600, ...){
+      th <- (seq_len(n) - 0.5) / n * 2 * pi
+      build_rose(..., uv_fun = function(x, y) list(u = speed * sin(th), v = speed * cos(th)))
+}
 
 # u and v layers (uuvv order) on a small grid
 uv_raster <- function(nr = 4, nc = 5, u = 5, v = 0, n_steps = 3, xmin = -100, ymin = 30,

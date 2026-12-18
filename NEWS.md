@@ -7,6 +7,11 @@
   its value under the null) and separating the effects of wind direction and strength. A
   `diffusivity` option gives an isotropic random walk with a set spread rate (m^2/s), which can
   be added to a real rose to model isotropic movement alongside wind drift.
+* `rotate_rose()` rotates or reflects the wind directions of a finished rose, keeping each
+  cell's wind strength, for direction null tests (real versus rotated or reflected wind). It
+  works from the true bearings to each cell's neighbors, which on a longitude/latitude grid are
+  not 45 degrees apart, so it is much closer to rotating the underlying winds than permuting
+  the rose's layers is.
 
 # windscape 2.0.0
 

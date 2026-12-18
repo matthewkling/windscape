@@ -5,7 +5,8 @@
 #' what the model does without the wind's structure: the effects of the domain's shape and
 #' edges, source locations, and grid geometry. Dividing a model's output by the same output
 #' under a null isolates the wind's contribution. Null roses can also be added to a real rose,
-#' to model isotropic movement alongside wind drift (see Details).
+#' to model isotropic movement alongside wind drift (see Details). To move the wind's
+#' directional structure rather than remove it, as in a direction null test, see [rotate_rose()].
 #'
 #' @param rose A `wind_rose`.
 #' @param direction `"isotropic"` (the default) to spread conductance evenly over all directions
@@ -77,7 +78,7 @@
 #' the neighbors on either side of it, divided by 360 degrees. The bearings, and so the shares,
 #' vary slightly with latitude.
 #'
-#' @seealso [random_walk()], [wind_rose()]
+#' @seealso [rotate_rose()] for rotated or reflected roses; [random_walk()], [wind_rose()]
 #' @examples
 #' rose <- windscape_example("wind_rose")
 #'
