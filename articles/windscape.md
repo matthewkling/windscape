@@ -550,7 +550,10 @@ The [pairwise
 connectivity](https://matthewkling.github.io/windscape/articles/pairwise.html)
 article compares the two models’ matrices, covers site placement in more
 detail, and works through these tests with the `birch` landscape genetic
-data set.
+data set. It also shows a direction null test, which uses
+[`rotate_rose()`](https://matthewkling.github.io/windscape/reference/rotate_rose.md)
+to ask whether the real wind direction fits the data better than the
+same wind turned to blow other ways.
 
 ## Learn more
 

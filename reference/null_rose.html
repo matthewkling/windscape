@@ -4,12 +4,14 @@ replaced by spatially uniform or directionless versions. Running a model on a nu
 what the model does without the wind's structure: the effects of the domain's shape and
 edges, source locations, and grid geometry. Dividing a model's output by the same output
 under a null isolates the wind's contribution. Null roses can also be added to a real rose,
-to model isotropic movement alongside wind drift (see Details)."><meta property="og:description" content="Builds a reference rose on the same grid as rose, with wind direction, wind strength, or both
+to model isotropic movement alongside wind drift (see Details). To move the wind's
+directional structure rather than remove it, as in a direction null test, see rotate_rose()."><meta property="og:description" content="Builds a reference rose on the same grid as rose, with wind direction, wind strength, or both
 replaced by spatially uniform or directionless versions. Running a model on a null rose shows
 what the model does without the wind's structure: the effects of the domain's shape and
 edges, source locations, and grid geometry. Dividing a model's output by the same output
 under a null isolates the wind's contribution. Null roses can also be added to a real rose,
-to model isotropic movement alongside wind drift (see Details)."><meta property="og:image" content="https://matthewkling.github.io/windscape/logo.png"></head><body>
+to model isotropic movement alongside wind drift (see Details). To move the wind's
+directional structure rather than remove it, as in a direction null test, see rotate_rose()."><meta property="og:image" content="https://matthewkling.github.io/windscape/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -56,7 +58,8 @@ replaced by spatially uniform or directionless versions. Running a model on a nu
 what the model does without the wind's structure: the effects of the domain's shape and
 edges, source locations, and grid geometry. Dividing a model's output by the same output
 under a null isolates the wind's contribution. Null roses can also be added to a real rose,
-to model isotropic movement alongside wind drift (see Details).</p>
+to model isotropic movement alongside wind drift (see Details). To move the wind's
+directional structure rather than remove it, as in a direction null test, see <code><a href="rotate_rose.html">rotate_rose()</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -159,7 +162,7 @@ vary slightly with latitude.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="random_walk.html">random_walk()</a></code>, <code><a href="wind_rose.html">wind_rose()</a></code></p></div>
+    <div class="dont-index"><p><code><a href="rotate_rose.html">rotate_rose()</a></code> for rotated or reflected roses; <code><a href="random_walk.html">random_walk()</a></code>, <code><a href="wind_rose.html">wind_rose()</a></code></p></div>
     </div>
 
     <div class="section level2">

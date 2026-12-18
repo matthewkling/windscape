@@ -504,7 +504,8 @@ material more evenly.
 
 ## Modifying wind roses
 
-Two functions modify a wind rose before modeling connectivity.
+Two functions modify a wind rose before modeling connectivity, and two
+more build reference roses for testing.
 
 [`weight_conductance()`](https://matthewkling.github.io/windscape/reference/weight_conductance.md)
 multiplies conductance by a raster of weights, reducing connectivity
@@ -524,3 +525,17 @@ rose_land <- weight_conductance(rose, land)
 refines the grid of a wind rose by interpolation. This matters when
 sites are only a few grid cells apart; see the pairwise connectivity
 article.
+
+Reference roses show what a model does without some part of the wind’s
+structure.
+[`null_rose()`](https://matthewkling.github.io/windscape/reference/null_rose.md)
+removes wind direction, wind strength, or both, giving a baseline for
+normalizing connectivity maps (see the
+[windsheds](https://matthewkling.github.io/windscape/articles/windsheds.html#normalizing-windsheds)
+article).
+[`rotate_rose()`](https://matthewkling.github.io/windscape/reference/rotate_rose.md)
+keeps the wind’s strength but turns or mirrors its direction, for
+testing whether the real wind direction explains ecological data better
+than wind blowing other ways (see [direction null
+tests](https://matthewkling.github.io/windscape/articles/pairwise.html#direction-null-tests)
+in the pairwise connectivity article).

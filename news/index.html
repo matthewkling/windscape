@@ -45,6 +45,8 @@
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>
 <code><a href="../reference/null_rose.html">null_rose()</a></code> builds reference roses on a rose’s grid, with isotropic direction, uniform wind strength, or both, for normalizing connectivity maps (e.g. random-walk residence divided by its value under the null) and separating the effects of wind direction and strength. A <code>diffusivity</code> option gives an isotropic random walk with a set spread rate (m^2/s), which can be added to a real rose to model isotropic movement alongside wind drift.</li>
+<li>
+<code><a href="../reference/rotate_rose.html">rotate_rose()</a></code> rotates or reflects the wind directions of a finished rose, keeping each cell’s wind strength, for direction null tests (real versus rotated or reflected wind). It works from the true bearings to each cell’s neighbors, which on a longitude/latitude grid are not 45 degrees apart, so it is much closer to rotating the underlying winds than permuting the rose’s layers is.</li>
 </ul></div>
 </div>
     <div class="section level2">

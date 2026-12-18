@@ -7,7 +7,9 @@ without the wind's structure: the effects of the domain's shape and
 edges, source locations, and grid geometry. Dividing a model's output by
 the same output under a null isolates the wind's contribution. Null
 roses can also be added to a real rose, to model isotropic movement
-alongside wind drift (see Details).
+alongside wind drift (see Details). To move the wind's directional
+structure rather than remove it, as in a direction null test, see
+[`rotate_rose()`](https://matthewkling.github.io/windscape/reference/rotate_rose.md).
 
 ## Usage
 
@@ -141,6 +143,8 @@ shares, vary slightly with latitude.
 
 ## See also
 
+[`rotate_rose()`](https://matthewkling.github.io/windscape/reference/rotate_rose.md)
+for rotated or reflected roses;
 [`random_walk()`](https://matthewkling.github.io/windscape/reference/random_walk.md),
 [`wind_rose()`](https://matthewkling.github.io/windscape/reference/wind_rose.md)
 

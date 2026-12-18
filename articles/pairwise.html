@@ -368,6 +368,65 @@ how sensitive results are to them, rather than searching for the
 settings that fit best.</li>
 </ul>
 </div>
+<div class="section level3">
+<h3 id="direction-null-tests">Direction null tests<a class="anchor" aria-label="anchor" href="#direction-null-tests"></a>
+</h3>
+<p>A Mantel test asks whether sites are linked to wind at all: its null
+hypothesis rearranges sites, breaking any connection between their
+positions and the wind. A stronger question is whether the real wind
+direction matters, or whether wind of the same strength blowing some
+other way would fit the data as well. A direction null test answers this
+by comparing the real wind with copies of it pointed in other
+directions. Sites, their spatial layout, wind strength, and the overall
+windscape all stay fixed; only direction changes.</p>
+<p><code><a href="../reference/rotate_rose.html">rotate_rose()</a></code> turns the wind in every cell by a fixed
+angle, optionally mirroring it east-west first. Rotating by multiples of
+45 degrees, with and without reflection, gives 16 versions of the
+windscape, one of them the real wind. We recompute connectivity under
+each and repeat the asymmetry test, keeping its correlation statistic
+(the <code>stat</code> that <code><a href="../reference/mantel_test.html">mantel_test()</a></code> reports):</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">transforms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>degrees <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">315</span>, <span class="fl">45</span><span class="op">)</span>, reflect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">FALSE</span>, <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">transforms</span><span class="op">$</span><span class="va">stat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">transforms</span><span class="op">)</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span><span class="op">{</span></span>
+<span>      <span class="va">turned</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rotate_rose.html">rotate_rose</a></span><span class="op">(</span><span class="va">rose</span>, <span class="va">transforms</span><span class="op">$</span><span class="va">degrees</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="va">transforms</span><span class="op">$</span><span class="va">reflect</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span></span>
+<span>      <span class="va">dep</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pairwise_random_walk.html">pairwise_random_walk</a></span><span class="op">(</span><span class="va">turned</span>, <span class="va">sites</span>, half_life <span class="op">=</span> <span class="fl">48</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="../reference/pairwise_ratios.html">pairwise_ratios</a></span><span class="op">(</span><span class="va">dep</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="../reference/pairwise_ratios.html">pairwise_ratios</a></span><span class="op">(</span><span class="va">gene_flow</span><span class="op">)</span><span class="op">)</span>, use <span class="op">=</span> <span class="st">"complete.obs"</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">transforms</span><span class="op">$</span><span class="va">real</span> <span class="op">&lt;-</span> <span class="va">transforms</span><span class="op">$</span><span class="va">degrees</span> <span class="op">==</span> <span class="fl">0</span> <span class="op">&amp;</span> <span class="op">!</span><span class="va">transforms</span><span class="op">$</span><span class="va">reflect</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/rank.html" class="external-link">rank</a></span><span class="op">(</span><span class="op">-</span><span class="va">transforms</span><span class="op">$</span><span class="va">stat</span><span class="op">)</span><span class="op">[</span><span class="va">transforms</span><span class="op">$</span><span class="va">real</span><span class="op">]</span> <span class="co"># rank of the real wind among the 16</span></span>
+<span><span class="co">#&gt; [1] 1</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">transforms</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">degrees</span>, <span class="va">stat</span>, color <span class="op">=</span> <span class="va">reflect</span>, shape <span class="op">=</span> <span class="va">real</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>      <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>      <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">315</span>, <span class="fl">45</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>      <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">16</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>      <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"rotation (degrees clockwise)"</span>, y <span class="op">=</span> <span class="st">"asymmetry correlation"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>      <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="pairwise_files/figure-html/direction-null-plot-1.png" class="r-plt" alt="" width="100%"></p>
+<p>The real wind ranks first, as it should here, since the simulated
+gene flow was built from the real wind’s deposition. Rotations near 0
+degrees fit better than those near 180, which reverse the prevailing
+wind. With real data, a real wind that outranks most of its rotations
+and reflections is evidence that wind direction, not just wind strength
+or the arrangement of sites, shapes the ecological pattern. A few
+points:</p>
+<ul>
+<li>
+<strong>Resolution.</strong> With 16 transforms, the best possible
+rank is 1 in 16, a coarse test. Rotations by smaller steps, such as 36
+rotations 10 degrees apart, refine it.</li>
+<li>
+<strong>Rotate the original.</strong> Always rotate the real rose,
+not one that has already been rotated: each rotation smooths the rose
+slightly, and the smoothing compounds.</li>
+<li>
+<strong>Approximation.</strong> <code><a href="../reference/rotate_rose.html">rotate_rose()</a></code>
+approximates the rose that rotated winds would give. Exact rotation
+means rotating the wind vectors of each time step before building the
+rose; see <code><a href="../reference/rotate_rose.html">?rotate_rose</a></code>.</li>
+</ul>
+</div>
 </div>
 <div class="section level2">
 <h2 id="worked-example-silver-birch">Worked example: silver birch<a class="anchor" aria-label="anchor" href="#worked-example-silver-birch"></a>
@@ -377,7 +436,7 @@ silver birch (<em>Betula pendula</em>) from 29 populations across
 Eurasia (Tsuda et al. 2017): site coordinates, allelic richness at each
 site (<code>div</code>), pairwise relative gene flow (<code>mig</code>),
 and pairwise genetic differentiation (<code>fst</code>).</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">birch</span>, max.level <span class="op">=</span> <span class="fl">1</span>, give.attr <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; List of 4</span></span>
 <span><span class="co">#&gt;  $ sites: num [1:29, 1:2] -4.84 -3 -0.92 2.37 22.38 ...</span></span>
@@ -387,14 +446,14 @@ and pairwise genetic differentiation (<code>fst</code>).</p>
 <p>The sites span Europe and Siberia, outside the example wind data, so
 the code below starts by downloading wind for the region. It isn’t run
 here, since the download is large.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/download_wind_data.html">download_wind_data</a></span><span class="op">(</span><span class="st">"era5"</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">15</span>, <span class="fl">100</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">35</span>, <span class="fl">72</span><span class="op">)</span>,</span>
 <span>                       years <span class="op">=</span> <span class="fl">2011</span><span class="op">:</span><span class="fl">2020</span>, hours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, <span class="fl">12</span>, <span class="fl">18</span><span class="op">)</span>, dir <span class="op">=</span> <span class="st">"~/wind_data"</span><span class="op">)</span></span>
 <span><span class="va">rose</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wind_rose.html">wind_rose</a></span><span class="op">(</span><span class="fu"><a href="../reference/wind_series.html">wind_series</a></span><span class="op">(</span><span class="va">files</span><span class="op">)</span>, trans <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p>With the rose in hand, the analysis follows the steps above. Here we
 use least-cost flow rates, so that every matrix is oriented with large
 values meaning strong connectivity:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sites</span> <span class="op">&lt;-</span> <span class="va">birch</span><span class="op">$</span><span class="va">sites</span></span>
 <span><span class="va">wind</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pairwise_least_cost.html">pairwise_least_cost</a></span><span class="op">(</span><span class="va">rose</span>, <span class="va">sites</span>, rate <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">distance</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point_distance.html">point_distance</a></span><span class="op">(</span><span class="va">sites</span><span class="op">)</span></span>

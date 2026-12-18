@@ -517,7 +517,8 @@ material more evenly.</p>
 <div class="section level2">
 <h2 id="modifying-wind-roses">Modifying wind roses<a class="anchor" aria-label="anchor" href="#modifying-wind-roses"></a>
 </h2>
-<p>Two functions modify a wind rose before modeling connectivity.</p>
+<p>Two functions modify a wind rose before modeling connectivity, and
+two more build reference roses for testing.</p>
 <p><code><a href="../reference/weight_conductance.html">weight_conductance()</a></code> multiplies conductance by a raster
 of weights, reducing connectivity through some cells. For example, for
 terrestrial organisms that can’t establish over water, weighting by the
@@ -530,6 +531,14 @@ them):</p>
 <p><code><a href="../reference/downscale.html">downscale()</a></code> refines the grid of a wind rose by
 interpolation. This matters when sites are only a few grid cells apart;
 see the pairwise connectivity article.</p>
+<p>Reference roses show what a model does without some part of the
+wind’s structure. <code><a href="../reference/null_rose.html">null_rose()</a></code> removes wind direction, wind
+strength, or both, giving a baseline for normalizing connectivity maps
+(see the <a href="windsheds.html#normalizing-windsheds">windsheds</a>
+article). <code><a href="../reference/rotate_rose.html">rotate_rose()</a></code> keeps the wind’s strength but turns
+or mirrors its direction, for testing whether the real wind direction
+explains ecological data better than wind blowing other ways (see <a href="pairwise.html#direction-null-tests">direction null tests</a> in
+the pairwise connectivity article).</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
